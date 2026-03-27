@@ -4,7 +4,6 @@ import com.hibernate.crud.exception.InternalServiceException;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Properties;
 
@@ -18,15 +17,15 @@ public class PropertiesConfig {
                     .getClassLoader().getResourceAsStream(files);
             try {
                 if(inputStream!=null){
-                    try {
+                    try{
                         PROPERTIES.load(inputStream);
                     }catch (IOException e){
-                          System.out.println(e.getMessage());
+                        System.out.println(e.getMessage());
                     }
                 }
 
-            }catch (InternalServiceException){
-                throw new InternalServiceException("Failed TO Load");
+            }catch (InternalServiceException e){
+                throw new InternalServiceException("Failed to load");
 
             }
         });

@@ -37,6 +37,7 @@ public class InputUtil {
 
         System.out.println("Enter Owner Id");
         int ownerId= sc.nextInt();
+        sc.nextLine();
 
         System.out.println("Enter First Name");
         String firstName=sc.nextLine();
@@ -45,7 +46,7 @@ public class InputUtil {
         String lastName=sc.nextLine();
 
         System.out.println("Enter the Gender"+ Arrays.asList(Gender.values()));
-        String gender=sc.nextLine();
+        String gender=sc.nextLine().toUpperCase();
 
         System.out.println("Enter city");
         String city=sc.nextLine();
@@ -61,6 +62,7 @@ public class InputUtil {
 
         System.out.println("Pet Id");
         int petId=sc.nextInt();
+        sc.nextLine();
 
         System.out.println("Enter Pet Name");
         String petName=sc.nextLine();
@@ -69,10 +71,10 @@ public class InputUtil {
         String petBirthDate  =sc.nextLine();
 
         System.out.println("Enter the Pet Gender"+ Arrays.asList(Gender.values()));
-        String petGender=sc.nextLine();
+        String petGender=sc.nextLine().toUpperCase();
 
         System.out.println("Enter the Pet Type"+ Arrays.asList(PetType.values()));
-        String petType=sc.nextLine();
+        String petType=sc.nextLine().toUpperCase();
 
         try{
             ownerDTO.setId(ownerId);

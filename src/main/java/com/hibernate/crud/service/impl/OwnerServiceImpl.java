@@ -1,11 +1,13 @@
 package com.hibernate.crud.service.impl;
 
 import com.hibernate.crud.dto.OwnerDTO;
+import com.hibernate.crud.entity.Owner;
 import com.hibernate.crud.exception.DuplicateOwnerFoundException;
 import com.hibernate.crud.exception.OwnerNotFoundException;
 import com.hibernate.crud.repository.OwnerRepository;
 import com.hibernate.crud.repository.impl.OwnerRepositoryImpl;
 import com.hibernate.crud.service.OwnerService;
+import com.hibernate.crud.util.MapperUtil;
 
 import java.util.List;
 import java.util.Objects;
@@ -18,16 +20,21 @@ public class OwnerServiceImpl implements OwnerService {
     }
     @Override
     public void saveOwner(OwnerDTO ownerDTO) throws DuplicateOwnerFoundException {
-        OwnerDTO ownerDTO1 = findOwner(ownerDTO.getId());
-        if (Objects.nonNull(ownerDTO)){
+        Owner owner = ownerRepository.findOwner(ownerDTO.getId());
+        if (Objects.nonNull(owner)){
             throw new DuplicateOwnerFoundException("Owner already exists");
         }
-        return ownerRepository.saveOwner(MapperUtil.DTOToEntity(ownerDTO1));
+        ownerRepository.saveOwner(MapperUtil.DTOToEntity(ownerDTO));
+
     }
 
     @Override
     public OwnerDTO findOwner(int ownerId) throws OwnerNotFoundException {
-        return null;
+        Owner owner=ownerRepository.findOwner(ownerId);
+        if (Objects.isNull(owner)){
+            throw new OwnerNotFoundException("owner not found");
+        }
+        return MapperUtil.EntityToDTO(owner);
     }
 
     @Override
